@@ -1,0 +1,10 @@
+{
+  "intent": "resolve_authentication_issue",
+  "actions": [
+    "validate_secret_exists",
+    "refresh_token",
+    "retry_failed_flow",
+    "notify_owner"
+  ],
+  "requires_approval": true
+}

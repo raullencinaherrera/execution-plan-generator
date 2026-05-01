@@ -1,0 +1,40 @@
+{
+  "pipeline_id": "resolve_authentication_issue",
+  "name": "Resolve Authentication Issue",
+  "description": "Generated execution plan for intent: resolve_authentication_issue",
+  "requires_approval": true,
+  "steps": [
+    {
+      "order": 1,
+      "id": "validate_secret_exists",
+      "name": "Validate Secret Exists",
+      "description": "Validate that the required secret exists before remediation.",
+      "type": "script",
+      "script": "scripts/validate_secret.py"
+    },
+    {
+      "order": 2,
+      "id": "refresh_token",
+      "name": "Refresh API Token",
+      "description": "Refresh the API token used by the failed automation.",
+      "type": "script",
+      "script": "scripts/refresh_token.py"
+    },
+    {
+      "order": 3,
+      "id": "retry_failed_flow",
+      "name": "Retry Failed Flow",
+      "description": "Retry the failed automation flow after remediation.",
+      "type": "script",
+      "script": "scripts/retry_flow.py"
+    },
+    {
+      "order": 4,
+      "id": "notify_owner",
+      "name": "Notify Owner",
+      "description": "Notify the automation owner about the remediation result.",
+      "type": "script",
+      "script": "scripts/notify_owner.py"
+    }
+  ]
+}

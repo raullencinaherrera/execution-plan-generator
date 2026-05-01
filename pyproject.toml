@@ -1,0 +1,6 @@
+[project]
+name = "ai-execution-plan-generator"
+version = "0.1.0"
+description = "Orchestrator-agnostic execution planning layer for AI-driven operations."
+requires-python = ">=3.10"
+dependencies = []
